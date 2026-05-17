@@ -1,0 +1,31 @@
+bundles:
+  - id: essentials
+    display_name: Essentials
+    description: Core productivity plugins recommended for every setup
+    plugins:
+      - git
+      - zsh-autosuggestions
+      - zsh-syntax-highlighting
+      - z
+      - history-substring-search
+
+  - id: catalin-six
+    display_name: Catalin's Six
+    description: The six plugins from Catalin Pit's curated list
+    plugins:
+      - git
+      - zsh-autosuggestions
+      - zsh-syntax-highlighting
+      - you-should-use
+      - zsh-bat
+
+  - id: devops
+    display_name: DevOps
+    description: Docker, Kubernetes, AWS, and npm tooling
+    plugins:
+      - git
+      - docker
+      - docker-compose
+      - kubectl
+      - aws
+      - npm

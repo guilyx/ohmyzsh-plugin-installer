@@ -1,0 +1,484 @@
+plugins:
+  # --- Productivity (git clone) ---
+  - id: zsh-autosuggestions
+    name: zsh-autosuggestions
+    display_name: Zsh Autosuggestions
+    description: Suggests commands as you type based on your history
+    category: productivity
+    install:
+      kind: git
+      repo: https://github.com/zsh-users/zsh-autosuggestions
+      dest_name: zsh-autosuggestions
+    docs:
+      - https://github.com/zsh-users/zsh-autosuggestions
+    requires: [oh-my-zsh, git]
+    conflicts: []
+    notes: "Press → to accept suggestions"
+
+  - id: zsh-syntax-highlighting
+    name: zsh-syntax-highlighting
+    display_name: Zsh Syntax Highlighting
+    description: Colors commands as you type; red for invalid, green for valid
+    category: productivity
+    install:
+      kind: git
+      repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
+      dest_name: zsh-syntax-highlighting
+    docs:
+      - https://github.com/zsh-users/zsh-syntax-highlighting
+    requires: [oh-my-zsh, git]
+    conflicts: [fast-syntax-highlighting]
+    notes: "Must be last in plugins list"
+
+  - id: fast-syntax-highlighting
+    name: fast-syntax-highlighting
+    display_name: Fast Syntax Highlighting
+    description: Faster drop-in replacement for zsh-syntax-highlighting
+    category: productivity
+    install:
+      kind: git
+      repo: https://github.com/zdharma-continuum/fast-syntax-highlighting.git
+      dest_name: fast-syntax-highlighting
+    docs:
+      - https://github.com/zdharma-continuum/fast-syntax-highlighting
+    requires: [oh-my-zsh, git]
+    conflicts: [zsh-syntax-highlighting]
+    notes: "Do not use with zsh-syntax-highlighting"
+
+  - id: zsh-autocomplete
+    name: zsh-autocomplete
+    display_name: Zsh Autocomplete
+    description: Real-time IDE-like autocompletion as you type
+    category: productivity
+    install:
+      kind: git
+      repo: https://github.com/marlonrichert/zsh-autocomplete.git
+      dest_name: zsh-autocomplete
+    docs:
+      - https://github.com/marlonrichert/zsh-autocomplete
+    requires: [oh-my-zsh, git]
+    conflicts: []
+    notes: "May interact with zsh-autosuggestions; test in a new terminal"
+
+  - id: you-should-use
+    name: you-should-use
+    display_name: You Should Use
+    description: Reminds you of available aliases when you type full commands
+    category: productivity
+    install:
+      kind: git
+      repo: https://github.com/MichaelAquilina/zsh-you-should-use.git
+      dest_name: you-should-use
+    docs:
+      - https://github.com/MichaelAquilina/zsh-you-should-use
+    requires: [oh-my-zsh, git]
+    conflicts: []
+
+  - id: zsh-bat
+    name: zsh-bat
+    display_name: Zsh Bat
+    description: Replaces cat with bat for syntax-highlighted output
+    category: productivity
+    install:
+      kind: git
+      repo: https://github.com/fdellwing/zsh-bat.git
+      dest_name: zsh-bat
+    docs:
+      - https://github.com/fdellwing/zsh-bat
+    requires: [oh-my-zsh, git]
+    system_deps:
+      - name: bat
+        check_cmd: bat
+        install:
+          brew: bat
+          apt: bat
+          dnf: bat
+
+  # --- Security ---
+  - id: 1password
+    name: 1password
+    display_name: 1Password
+    description: Integrates 1Password with the terminal (opswd copies passwords)
+    category: security
+    install:
+      kind: git
+      repo: https://github.com/agpenton/1password-zsh-plugin.git
+      dest_name: 1password
+    docs:
+      - https://github.com/agpenton/1password-zsh-plugin
+    requires: [oh-my-zsh, git]
+    conflicts: []
+
+  # --- Built-in OMZ ---
+  - id: git
+    name: git
+    display_name: Git
+    description: Git aliases and functions (gst, gco, gaa, gcm, etc.)
+    category: development
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: z
+    name: z
+    display_name: Z (jump)
+    description: Jump to frequently used directories (z documents)
+    category: productivity
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/z
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: history-substring-search
+    name: history-substring-search
+    display_name: History Substring Search
+    description: Search history with partial strings using arrow keys
+    category: productivity
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/history-substring-search
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: docker
+    name: docker
+    display_name: Docker
+    description: Docker autocompletion and aliases
+    category: devops
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/docker
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: docker-compose
+    name: docker-compose
+    display_name: Docker Compose
+    description: Docker Compose autocompletion
+    category: devops
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/docker-compose
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: npm
+    name: npm
+    display_name: npm
+    description: npm autocompletion and aliases
+    category: development
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/npm
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: kubectl
+    name: kubectl
+    display_name: kubectl
+    description: Kubernetes CLI completion and aliases
+    category: devops
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/kubectl
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: aws
+    name: aws
+    display_name: AWS
+    description: AWS CLI completion and profile helpers
+    category: devops
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/aws
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: web-search
+    name: web-search
+    display_name: Web Search
+    description: Search the web from terminal (google, duckduckgo, etc.)
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/web-search
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: extract
+    name: extract
+    display_name: Extract
+    description: Extract archives with a single command
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/extract
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: sudo
+    name: sudo
+    display_name: Sudo
+    description: Press ESC twice to prefix command with sudo
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/sudo
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: colored-man-pages
+    name: colored-man-pages
+    display_name: Colored Man Pages
+    description: Adds colors to man pages
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/colored-man-pages
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: thefuck
+    name: thefuck
+    display_name: The Fuck
+    description: Correct mistyped commands (type fuck after a failure)
+    category: advanced
+    install:
+      kind: external
+    docs:
+      - https://github.com/nvbn/thefuck
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/thefuck
+    requires: [oh-my-zsh]
+    system_deps:
+      - name: thefuck
+        check_cmd: thefuck
+        install:
+          brew: thefuck
+          apt: thefuck
+          dnf: thefuck
+    conflicts: []
+
+  - id: virtualenv
+    name: virtualenv
+    display_name: Virtualenv
+    description: Python virtual environment management
+    category: development
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/virtualenv
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: alias-finder
+    name: alias-finder
+    display_name: Alias Finder
+    description: Suggests aliases when you type full commands
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/alias-finder
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: copypath
+    name: copypath
+    display_name: Copy Path
+    description: Copies current directory path to clipboard
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copypath
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: command-not-found
+    name: command-not-found
+    display_name: Command Not Found
+    description: Suggests package installs for unknown commands
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/command-not-found
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: jsontools
+    name: jsontools
+    display_name: JSON Tools
+    description: JSON utilities (pp_json, is_json, urlencode_json)
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/jsontools
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: urltools
+    name: urltools
+    display_name: URL Tools
+    description: URL encoding and decoding utilities
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/urltools
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: battery
+    name: battery
+    display_name: Battery
+    description: Battery status in prompt (laptops)
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/battery
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: last-working-dir
+    name: last-working-dir
+    display_name: Last Working Dir
+    description: Opens new terminals in your last directory
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/last-working-dir
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: transfer
+    name: transfer
+    display_name: Transfer
+    description: Upload files via transfer.sh
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/transfer
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: encode64
+    name: encode64
+    display_name: Encode64
+    description: Base64 encoding and decoding
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/encode64
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: colorize
+    name: colorize
+    display_name: Colorize
+    description: Syntax highlighting for cat and less
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/colorize
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: copyfile
+    name: copyfile
+    display_name: Copy File
+    description: Copy file contents to clipboard
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/copyfile
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: dirhistory
+    name: dirhistory
+    display_name: Dir History
+    description: Navigate directory history with Alt+arrows
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/dirhistory
+    requires: [oh-my-zsh]
+    conflicts: []
+
+  - id: eza
+    name: eza
+    display_name: eza
+    description: Modern ls replacement with colors, icons, and git status
+    category: utility
+    install:
+      kind: builtin
+    docs:
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/eza
+    requires: [oh-my-zsh]
+    system_deps:
+      - name: eza
+        check_cmd: eza
+        install:
+          brew: eza
+          apt: eza
+          dnf: eza
+    conflicts: []
+
+  # --- Standalone / special ---
+  - id: fzf
+    name: fzf
+    display_name: fzf
+    description: Fuzzy finder for files, history, and directories
+    category: advanced
+    install:
+      kind: standalone
+      repo: https://github.com/junegunn/fzf.git
+      dest_name: fzf
+      install_script: install
+    docs:
+      - https://github.com/junegunn/fzf
+    requires: [git]
+    conflicts: []
+
+  - id: nvm
+    name: nvm
+    display_name: NVM
+    description: Node Version Manager integration for Oh My Zsh
+    category: development
+    install:
+      kind: external
+    docs:
+      - https://github.com/nvm-sh/nvm
+      - https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/nvm
+    requires: [oh-my-zsh]
+    system_deps:
+      - name: nvm
+        check_cmd: nvm
+        install:
+          script: https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh
+    conflicts: []
